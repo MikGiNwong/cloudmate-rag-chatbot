@@ -1,0 +1,12 @@
+{
+  "checked_on": "2026-11-29",
+  "passed": true,
+  "text_files_scanned": 137,
+  "reviewed_image_hashes_checked": 3,
+  "findings": [],
+  "synthetic_fixture_exceptions": [
+    "backend/tests/test_verify_api.py: example.com credentials-in-URL rejection case",
+    "backend/tests/test_verify_chat.py: example.com credentials-in-URL rejection case"
+  ],
+  "limitation": "Pattern scan and reviewed PNG allowlist; does not prove absence of every possible sensitive value"
+}

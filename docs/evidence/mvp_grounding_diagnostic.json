@@ -1,0 +1,15 @@
+{
+  "stop_reason": "end_turn",
+  "usage": {
+    "inputTokens": 2536,
+    "outputTokens": 575,
+    "totalTokens": 3111,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+  },
+  "text_length": 738,
+  "contains_identifier": true,
+  "validation_passed": false,
+  "grounding_error": "Unexpected generated identifier",
+  "observed_identifier_type": "Generated S3 ARN example not present in the retrieved corpus"
+}

@@ -1,0 +1,110 @@
+{
+  "checked_on": "2026-11-29",
+  "review": {
+    "status": "CREATE_COMPLETE",
+    "execution_status": "AVAILABLE",
+    "changes": [
+      {
+        "action": "Add",
+        "logical_id": "ChatFunctionChatPermission",
+        "type": "AWS::Lambda::Permission"
+      },
+      {
+        "action": "Add",
+        "logical_id": "ChatFunctionRole",
+        "type": "AWS::IAM::Role"
+      },
+      {
+        "action": "Add",
+        "logical_id": "ChatFunction",
+        "type": "AWS::Lambda::Function"
+      },
+      {
+        "action": "Add",
+        "logical_id": "ChatLogGroup",
+        "type": "AWS::Logs::LogGroup"
+      },
+      {
+        "action": "Add",
+        "logical_id": "DocumentsBucketPolicy",
+        "type": "AWS::S3::BucketPolicy"
+      },
+      {
+        "action": "Add",
+        "logical_id": "DocumentsBucket",
+        "type": "AWS::S3::Bucket"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthFunctionHealthCheckPermission",
+        "type": "AWS::Lambda::Permission"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthFunctionRole",
+        "type": "AWS::IAM::Role"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthFunction",
+        "type": "AWS::Lambda::Function"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthHttpApiApiGatewayDefaultStage",
+        "type": "AWS::ApiGatewayV2::Stage"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthHttpApi",
+        "type": "AWS::ApiGatewayV2::Api"
+      },
+      {
+        "action": "Add",
+        "logical_id": "HealthLogGroup",
+        "type": "AWS::Logs::LogGroup"
+      },
+      {
+        "action": "Add",
+        "logical_id": "KnowledgeBaseRole",
+        "type": "AWS::IAM::Role"
+      },
+      {
+        "action": "Add",
+        "logical_id": "KnowledgeBase",
+        "type": "AWS::Bedrock::KnowledgeBase"
+      },
+      {
+        "action": "Add",
+        "logical_id": "KnowledgeDataSource",
+        "type": "AWS::Bedrock::DataSource"
+      },
+      {
+        "action": "Add",
+        "logical_id": "VectorBucket",
+        "type": "AWS::S3Vectors::VectorBucket"
+      },
+      {
+        "action": "Add",
+        "logical_id": "VectorIndex",
+        "type": "AWS::S3Vectors::Index"
+      },
+      {
+        "action": "Add",
+        "logical_id": "WebApp",
+        "type": "AWS::Amplify::App"
+      },
+      {
+        "action": "Add",
+        "logical_id": "WebBranch",
+        "type": "AWS::Amplify::Branch"
+      }
+    ]
+  },
+  "server_validation": {
+    "stack_status": "REVIEW_IN_PROGRESS",
+    "validations": [],
+    "limitation": "DescribeEvents returned no individual validation results; change-set creation succeeded"
+  },
+  "executed": true
+}

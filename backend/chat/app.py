@@ -72,8 +72,8 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
         result = get_service().answer(question)
         LOGGER.info("chat status=%s sources=%d", result["status"], len(result["sources"]))
         return response(200, result)
-    except GroundingError:
-        LOGGER.warning("chat status=invalid_grounding")
+    except GroundingError as exc:
+        LOGGER.warning("chat status=invalid_grounding category=%s", exc.category)
         return error(502, "INVALID_GROUNDING", "답변의 근거를 확인하지 못했습니다. 질문을 구체적으로 바꿔 다시 시도해 주세요.")
     except (ReadTimeoutError, ConnectTimeoutError):
         LOGGER.warning("chat status=upstream_timeout")

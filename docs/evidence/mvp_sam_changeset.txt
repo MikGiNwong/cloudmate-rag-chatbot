@@ -1,0 +1,82 @@
+	Creating the required resources...
+	Successfully created!
+
+	Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-sh8wpu952mfk
+	Auto resolution of buckets can be turned off by setting resolve_s3=False
+	To use a specific S3 bucket, set --s3-bucket=<bucket_name>
+	Above settings can be stored in samconfig.toml
+
+	Uploading to 6374de950e3aef1953c628541d51dd1e  1078 / 1078  (100.00%)
+
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  1048576 / 18768251  (5.59%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  2097152 / 18768251  (11.17%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  3145728 / 18768251  (16.76%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  4088187 / 18768251  (21.78%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  5136763 / 18768251  (27.37%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  6185339 / 18768251  (32.96%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  7233915 / 18768251  (38.54%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  8282491 / 18768251  (44.13%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  9331067 / 18768251  (49.72%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  10379643 / 18768251  (55.30%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  11428219 / 18768251  (60.89%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  12476795 / 18768251  (66.48%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  13525371 / 18768251  (72.07%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  14573947 / 18768251  (77.65%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  15622523 / 18768251  (83.24%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  16671099 / 18768251  (88.83%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  17719675 / 18768251  (94.41%)
+	Uploading to 6a0f8dace8d2aee39bf349da52caa064  18768251 / 18768251  (100.00%)
+
+	Deploying with following values
+	===============================
+	Stack name                   : cloudmate
+	Region                       : ap-northeast-2
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-sh8wpu952mfk
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+
+	Uploading to 24eddb1c5a6608952305895a27745b7b.template  19301 / 19301  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement
+-------------------------------------------------------------------------------------------------
++ Add                    ChatFunctionChatPermis   AWS::Lambda::Permissio   N/A
+                         sion                     n
++ Add                    ChatFunctionRole         AWS::IAM::Role           N/A
++ Add                    ChatFunction             AWS::Lambda::Function    N/A
++ Add                    ChatLogGroup             AWS::Logs::LogGroup      N/A
++ Add                    DocumentsBucketPolicy    AWS::S3::BucketPolicy    N/A
++ Add                    DocumentsBucket          AWS::S3::Bucket          N/A
++ Add                    HealthFunctionHealthCh   AWS::Lambda::Permissio   N/A
+                         eckPermission            n
++ Add                    HealthFunctionRole       AWS::IAM::Role           N/A
++ Add                    HealthFunction           AWS::Lambda::Function    N/A
++ Add                    HealthHttpApiApiGatewa   AWS::ApiGatewayV2::Sta   N/A
+                         yDefaultStage            ge
++ Add                    HealthHttpApi            AWS::ApiGatewayV2::Api   N/A
++ Add                    HealthLogGroup           AWS::Logs::LogGroup      N/A
++ Add                    KnowledgeBaseRole        AWS::IAM::Role           N/A
++ Add                    KnowledgeBase            AWS::Bedrock::Knowledg   N/A
+                                                  eBase
++ Add                    KnowledgeDataSource      AWS::Bedrock::DataSour   N/A
+                                                  ce
++ Add                    VectorBucket             AWS::S3Vectors::Vector   N/A
+                                                  Bucket
++ Add                    VectorIndex              AWS::S3Vectors::Index    N/A
++ Add                    WebApp                   AWS::Amplify::App        N/A
++ Add                    WebBranch                AWS::Amplify::Branch     N/A
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:ap-northeast-2:<account>:changeSet/samcli-deploy1795957301/4eefc25d-d23a-43b5-b9c9-7d817a453559

@@ -1,0 +1,25 @@
+{
+  "checked_on": "2026-11-29",
+  "global_processing_approved": true,
+  "selected_profile": "global.anthropic.claude-sonnet-4-6",
+  "attempts": [
+    {
+      "profile": "global.anthropic.claude-sonnet-5",
+      "succeeded": false,
+      "error_code": "AccessDeniedException"
+    },
+    {
+      "profile": "global.anthropic.claude-sonnet-4-6",
+      "succeeded": true,
+      "text": "연결 확인",
+      "usage": {
+        "inputTokens": 41,
+        "outputTokens": 9,
+        "totalTokens": 50,
+        "cacheReadInputTokens": 0,
+        "cacheWriteInputTokens": 0
+      }
+    }
+  ],
+  "generation_probe_attempts_total": 3
+}

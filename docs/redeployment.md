@@ -1,6 +1,6 @@
 # CloudMate RAG MVP 배포·개발 재개
 
-2026년 11월 25일 이전 실습의 AWS 환경을 삭제했다. 현재 템플릿은 RAG와 웹 호스팅을 포함하므로 기존 상태 API보다 배포 범위와 비용이 늘어난다. 실제 배포·수집·생성·호스팅은 변경 및 비용 승인 후 실행한다.
+2026년 11월 25일 이전 실습 환경을 삭제한 뒤, 11월 29일 승인받은 RAG MVP를 새로 배포했다. 현재 [CloudMate 웹 서비스](https://main.dq1ukiuxh8psz.amplifyapp.com/)가 운영 중이며 다시 만들 필요는 없다. 아래 절차는 코드 변경을 배포하거나 나중에 환경을 복원할 때 사용한다. 새 변경·비용 작업은 기존 승인 범위를 확인한다.
 
 ## 1. 로컬 검증
 
@@ -26,7 +26,7 @@ sam build --template-file infrastructure/template.yaml
 export AWS_PROFILE=cloudmate
 ```
 
-답변 모델 후보 `anthropic.claude-sonnet-5`, 임베딩 `amazon.titan-embed-text-v2:0`을 서울에서 확인한다. Anthropic 사용 양식의 존재는 확인했으나 답변 모델의 사용 동의·실제 호출은 미검증이다. 필요한 모델 약관·사용 설정과 최초 소수 호출도 승인 범위에서 수행한다.
+답변 모델은 `global.anthropic.claude-sonnet-4-6`, 임베딩은 서울의 `amazon.titan-embed-text-v2:0`이다. Sonnet 5의 실제 이용 제한을 확인하고 추가 승인을 받아 Sonnet 4.6 글로벌로 변경했다. 글로벌 추론은 질문·검색 근거를 서울 외 AWS 리전에서 처리할 수 있다. 모델 사용 동의와 최초 소수 호출을 확인했으며 재개 시 계정·모델 접근 상태를 다시 확인한다.
 
 ## 3. 배포
 

@@ -1,6 +1,6 @@
 # CloudMate RAG 인프라
 
-`template.yaml`은 기존 상태 API를 유지하면서 RAG와 웹 호스팅을 추가한다. 리전은 `ap-northeast-2`, 기본 스택은 `cloudmate`다. 이름과 태그에 주차 번호를 넣지 않는다. 새 MVP 배포는 승인 전이다.
+`template.yaml`은 기존 상태 API를 유지하면서 RAG와 웹 호스팅을 추가한다. 리전은 `ap-northeast-2`, 기본 스택은 `cloudmate`다. 이름과 태그에 주차 번호를 넣지 않는다. 2026년 11월 29일 승인받은 배포와 문서 수집을 완료했다. 실제 대표 질문 6개와 웹·출처·모바일 검증을 통과했다.
 
 | 리소스 | 목적 |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## 권한과 보안
 
-상태 확인 역할은 해당 로그 그룹의 스트림 생성·이벤트 쓰기만 허용한다. 채팅 역할은 자신의 로그, 지정 KB의 Retrieve, 지정 답변 모델의 InvokeModel만 허용한다. S3·벡터 쓰기·임베딩 권한은 없다.
+상태 확인 역할은 해당 로그 그룹의 스트림 생성·이벤트 쓰기만 허용한다. 채팅 역할은 자신의 로그, 지정 KB의 Retrieve, 지정 글로벌 추론 프로파일의 InvokeModel만 허용한다. 기저 모델의 리전 와일드카드는 글로벌 라우팅에 필요하며, 모델 버전 하나와 `bedrock:InferenceProfileArn` 조건으로 제한한다. S3·벡터 쓰기·임베딩 권한은 없다.
 
 Knowledge Base 역할은 지정 접두사 객체 읽기, 버킷 목록 조회, 지정 Titan 모델 호출 및 지정 벡터 인덱스의 수집·조회 작업을 허용한다. 신뢰 정책은 소스 계정과 동일 계정·리전의 Knowledge Base ARN 패턴으로 제한한다. 생성 시 순환 참조를 피하기 위해 신뢰 조건에 개별 KB ID 대신 해당 패턴을 사용한다.
 
@@ -31,7 +31,7 @@ Knowledge Base 역할은 지정 접두사 객체 읽기, 버킷 목록 조회, �
 - 채팅 Lambda 28초, HTTP 통합 29초, 브라우저 대기 32초.
 - 채팅 SDK의 각 요청은 한 번만 시도하여 동기 HTTP 시간 제한을 고려한다.
 
-공개 채팅 API의 외부 호출에도 비용이 발생할 수 있다. CORS는 인증 기능이 아니며 요청 제한도 지출 상한이 아니다. 실제 검색 품질·응답 시간·모델 호출은 배포 후 검증한다.
+공개 채팅 API의 외부 호출에도 비용이 발생할 수 있다. CORS는 인증 기능이 아니며 요청 제한도 지출 상한이 아니다. 실제 대표 질문의 결과와 응답 시간은 [API 검증 기록](../docs/evidence/mvp_live_api.json)에 보관한다.
 
 ## 검증과 보존
 
@@ -40,7 +40,7 @@ sam validate --lint --template-file infrastructure/template.yaml --region ap-nor
 sam build --template-file infrastructure/template.yaml
 ```
 
-SAM lint는 속성·스키마 검사이며 배포 성공을 보장하지 않는다. cfn-guard는 선택한 S3 정책 규칙을 별도로 검사한다. 서버 측 변경 세트 사전 검증은 배포 승인 후 수행한다. 검사 범위는 검증 증거에 기록한다.
+SAM lint·빌드와 선택한 cfn-guard S3 정책 규칙 5개를 통과했다. 변경 세트의 리소스 범위·교체 여부를 확인하고 실행했으며 최종 스택은 UPDATE_COMPLETE다. 서버 측 이벤트에는 개별 규칙 검사 결과가 없어 상세 사전 검증 통과로 해석하지 않는다. 실제 보안 설정 조회는 [검증 기록](../docs/evidence/mvp_security_verification.json)에 보관한다.
 
 원본 버킷, 벡터 버킷·인덱스, Knowledge Base·데이터 소스와 로그 그룹은 삭제·교체 시 Retain이다. 수집 데이터 삭제 정책도 RETAIN이다. 로그 이벤트는 7일 보존한다. 스택 삭제 후에도 저장 비용이 남을 수 있다.
 

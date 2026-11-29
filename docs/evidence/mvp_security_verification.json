@@ -1,0 +1,255 @@
+{
+  "checked_on": "2026-11-29",
+  "read_errors": [],
+  "s3": {
+    "public_access_blocks": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    },
+    "encryption": {
+      "Rules": [
+        {
+          "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "AES256"
+          },
+          "BucketKeyEnabled": false,
+          "BlockedEncryptionTypes": {
+            "EncryptionType": [
+              "SSE-C"
+            ]
+          }
+        }
+      ]
+    },
+    "ownership": {
+      "Rules": [
+        {
+          "ObjectOwnership": "BucketOwnerEnforced"
+        }
+      ]
+    },
+    "versioning": "Enabled",
+    "bucket_policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "DenyInsecureTransport",
+          "Effect": "Deny",
+          "Principal": "*",
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::cloudmate-docs-<account>-ap-northeast-2",
+            "arn:aws:s3:::cloudmate-docs-<account>-ap-northeast-2/*"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:SecureTransport": "false"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "api": {
+    "default_route_settings": {
+      "DetailedMetricsEnabled": false,
+      "ThrottlingBurstLimit": 5,
+      "ThrottlingRateLimit": 2
+    },
+    "route_settings": {
+      "POST /chat": {
+        "ThrottlingBurstLimit": 2,
+        "ThrottlingRateLimit": 0.1
+      }
+    },
+    "cors": {
+      "AllowHeaders": [
+        "content-type"
+      ],
+      "AllowMethods": [
+        "GET",
+        "POST",
+        "OPTIONS"
+      ],
+      "AllowOrigins": [
+        "https://main.dq1ukiuxh8psz.amplifyapp.com",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+      ],
+      "MaxAge": 600
+    }
+  },
+  "reserved_concurrency": 2,
+  "log_groups": [
+    {
+      "name": "/aws/lambda/cloudmate-chat",
+      "retention_days": 7
+    },
+    {
+      "name": "/aws/lambda/cloudmate-health-check",
+      "retention_days": 7
+    }
+  ],
+  "roles": [
+    {
+      "logical_id": "HealthFunctionRole",
+      "trust": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "inline_policies": [
+        {
+          "name": "WriteHealthLogs",
+          "document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Action": [
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:ap-northeast-2:<account>:log-group:/aws/lambda/cloudmate-health-check:*",
+                "Effect": "Allow",
+                "Sid": "WriteOwnLogStreams"
+              }
+            ]
+          }
+        }
+      ],
+      "managed_policies": []
+    },
+    {
+      "logical_id": "ChatFunctionRole",
+      "trust": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "inline_policies": [
+        {
+          "name": "AnswerFromLearningDocuments",
+          "document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Action": [
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:ap-northeast-2:<account>:log-group:/aws/lambda/cloudmate-chat:*",
+                "Effect": "Allow"
+              },
+              {
+                "Action": "bedrock:Retrieve",
+                "Resource": "arn:aws:bedrock:ap-northeast-2:<account>:knowledge-base/B1PKGLWZJA",
+                "Effect": "Allow"
+              },
+              {
+                "Action": "bedrock:InvokeModel",
+                "Resource": "arn:aws:bedrock:ap-northeast-2:<account>:inference-profile/global.anthropic.claude-sonnet-4-6",
+                "Effect": "Allow",
+                "Sid": "InvokeApprovedProfile"
+              },
+              {
+                "Condition": {
+                  "StringEquals": {
+                    "bedrock:InferenceProfileArn": "arn:aws:bedrock:ap-northeast-2:<account>:inference-profile/global.anthropic.claude-sonnet-4-6"
+                  }
+                },
+                "Action": "bedrock:InvokeModel",
+                "Resource": "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-4-6",
+                "Effect": "Allow",
+                "Sid": "InvokeModelOnlyThroughProfile"
+              }
+            ]
+          }
+        }
+      ],
+      "managed_policies": []
+    },
+    {
+      "logical_id": "KnowledgeBaseRole",
+      "trust": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "bedrock.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "aws:SourceAccount": "<account>"
+              },
+              "ArnLike": {
+                "aws:SourceArn": "arn:aws:bedrock:ap-northeast-2:<account>:knowledge-base/*"
+              }
+            }
+          }
+        ]
+      },
+      "inline_policies": [
+        {
+          "name": "IngestLearningDocuments",
+          "document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Condition": {
+                  "StringLike": {
+                    "s3:prefix": [
+                      "documents/knowledge/*"
+                    ]
+                  }
+                },
+                "Action": "s3:ListBucket",
+                "Resource": "arn:aws:s3:::cloudmate-docs-<account>-ap-northeast-2",
+                "Effect": "Allow"
+              },
+              {
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::cloudmate-docs-<account>-ap-northeast-2/documents/knowledge/*",
+                "Effect": "Allow"
+              },
+              {
+                "Action": "bedrock:InvokeModel",
+                "Resource": "arn:aws:bedrock:ap-northeast-2::foundation-model/amazon.titan-embed-text-v2:0",
+                "Effect": "Allow"
+              },
+              {
+                "Action": [
+                  "s3vectors:GetIndex",
+                  "s3vectors:PutVectors",
+                  "s3vectors:GetVectors",
+                  "s3vectors:DeleteVectors",
+                  "s3vectors:QueryVectors"
+                ],
+                "Resource": "arn:aws:s3vectors:ap-northeast-2:<account>:bucket/cloudmate-vectors-<account>-ap-northeast-2/index/cloudmate-knowledge",
+                "Effect": "Allow"
+              }
+            ]
+          }
+        }
+      ],
+      "managed_policies": []
+    }
+  ]
+}

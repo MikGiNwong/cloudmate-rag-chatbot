@@ -1,0 +1,35 @@
+{
+  "checked_on": "2026-11-29",
+  "screenshots": [
+    {
+      "file": "docs/images/mvp-answer-desktop.png",
+      "source": "docs/evidence/screenshots/live/02-answer-desktop.png",
+      "sha256": "1bd121f80f6233c954487dbd602bd7fe628bac2af8680383c69864607a577c9e",
+      "width": 1440,
+      "height": 1160,
+      "png_text_metadata_chunks": [],
+      "visual_privacy_review": "passed",
+      "origin": "live Amplify website with real API responses; no interception"
+    },
+    {
+      "file": "docs/images/mvp-answer-mobile.png",
+      "source": "docs/evidence/screenshots/live/03-answer-mobile.png",
+      "sha256": "d52b479a1b95c23adfaf02064c4c2371f32e29b658da52b98fba4b4967293cb7",
+      "width": 390,
+      "height": 1410,
+      "png_text_metadata_chunks": [],
+      "visual_privacy_review": "passed",
+      "origin": "live Amplify website with real API responses; no interception"
+    },
+    {
+      "file": "docs/images/mvp-insufficient-desktop.png",
+      "source": "docs/evidence/screenshots/live/05-insufficient-desktop.png",
+      "sha256": "86207035d19ac4fe645b1d4d5e72ac94eca1a477986e60443cc1f88cb9926d54",
+      "width": 1440,
+      "height": 1000,
+      "png_text_metadata_chunks": [],
+      "visual_privacy_review": "passed",
+      "origin": "live Amplify website with real API responses; no interception"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "phase": "before_first_deployment",
   "checked_on": "2026-11-29",
   "timezone": "Asia/Seoul",
   "backend_unit_tests": {

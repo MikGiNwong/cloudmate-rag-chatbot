@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-11-29",
+  "approved_generation_attempt_limit": 20,
+  "direct_and_global_access_probe_attempts": 3,
+  "controlled_grounding_diagnostic_requests": 1,
+  "application_chat_requests": 14,
+  "conservative_generation_attempt_upper_bound": 18,
+  "within_approved_limit": true,
+  "limitation": "Chat requests may return before invoking a generator. This is a conservative upper bound, not billed token usage or account-wide charges."
+}

@@ -1,0 +1,65 @@
+{
+  "checked_on": "2026-11-29",
+  "review": {
+    "ready": true,
+    "name": "samcli-deploy1795958373",
+    "status": "CREATE_COMPLETE",
+    "parameters": {
+      "MinimumRelevanceScore": "0.4",
+      "AnswerModelId": "anthropic.claude-sonnet-4-6"
+    },
+    "changes": [
+      {
+        "action": "Modify",
+        "logical_id": "ChatFunctionRole",
+        "type": "AWS::IAM::Role",
+        "replacement": "False"
+      },
+      {
+        "action": "Modify",
+        "logical_id": "ChatFunction",
+        "type": "AWS::Lambda::Function",
+        "replacement": "False"
+      },
+      {
+        "action": "Modify",
+        "logical_id": "HealthHttpApi",
+        "type": "AWS::ApiGatewayV2::Api",
+        "replacement": "False"
+      }
+    ]
+  },
+  "execution": {
+    "executed": true,
+    "replacement_count": 0,
+    "modified_resources": [
+      "ChatFunction",
+      "ChatFunctionRole",
+      "HealthHttpApi"
+    ],
+    "api_change_details": [
+      [
+        {
+          "Target": {
+            "Attribute": "Properties",
+            "Name": "Body",
+            "RequiresRecreation": "Never"
+          },
+          "Evaluation": "Dynamic",
+          "ChangeSource": "ResourceAttribute",
+          "CausingEntity": "ChatFunction.Arn"
+        }
+      ]
+    ]
+  },
+  "completion": {
+    "stack_status": "UPDATE_COMPLETE",
+    "function": {
+      "state": "Active",
+      "last_update_status": "Successful",
+      "model_id": "global.anthropic.claude-sonnet-4-6",
+      "timeout": 28,
+      "memory_mb": 256
+    }
+  }
+}

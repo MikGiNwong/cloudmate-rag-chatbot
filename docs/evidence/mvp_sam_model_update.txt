@@ -1,0 +1,57 @@
+
+	Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-sh8wpu952mfk
+	Auto resolution of buckets can be turned off by setting resolve_s3=False
+	To use a specific S3 bucket, set --s3-bucket=<bucket_name>
+	Above settings can be stored in samconfig.toml
+
+	File with same data already exists at 6374de950e3aef1953c628541d51dd1e, skipping upload
+
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  1048576 / 17567800  (5.97%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  1839160 / 17567800  (10.47%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  2887736 / 17567800  (16.44%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  3936312 / 17567800  (22.41%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  4984888 / 17567800  (28.38%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  6033464 / 17567800  (34.34%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  7082040 / 17567800  (40.31%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  8130616 / 17567800  (46.28%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  9179192 / 17567800  (52.25%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  10227768 / 17567800  (58.22%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  11276344 / 17567800  (64.19%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  12324920 / 17567800  (70.16%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  13373496 / 17567800  (76.13%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  14422072 / 17567800  (82.09%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  15470648 / 17567800  (88.06%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  16519224 / 17567800  (94.03%)
+	Uploading to 0f879f91ef99a73fbe84a042f8293bd2  17567800 / 17567800  (100.00%)
+
+	Deploying with following values
+	===============================
+	Stack name                   : cloudmate
+	Region                       : ap-northeast-2
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-sh8wpu952mfk
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"AnswerModelId": "anthropic.claude-sonnet-4-6"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+
+	Uploading to 5bfd8bca9c10b63aac59ad513fe4f4a5.template  19968 / 19968  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement
+-------------------------------------------------------------------------------------------------
+* Modify                 ChatFunctionRole         AWS::IAM::Role           False
+* Modify                 ChatFunction             AWS::Lambda::Function    False
+* Modify                 HealthHttpApi            AWS::ApiGatewayV2::Api   False
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:ap-northeast-2:<account>:changeSet/samcli-deploy1795958373/a091765f-5225-463e-b739-<account>

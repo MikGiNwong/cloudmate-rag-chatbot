@@ -5,14 +5,19 @@ CloudMate는 클라우드 아키텍처 수업의 텀프로젝트입니다. 준�
 | 항목 | 현재 상태 |
 |---|---|
 | GitHub | [MikGiNwong/cloudmate-rag-chatbot](https://github.com/MikGiNwong/cloudmate-rag-chatbot) · 공개 저장소 |
-| MVP 구현 | 문서 준비, RAG API, React 웹 화면 및 배포 구성 작성 |
-| 로컬 검증 | 백엔드 단위·SDK 모의 검증, 브라우저 테스트, 웹 빌드 및 SAM 검증 수행 |
-| AWS 배포·실제 모델 호출 | 새 MVP 배포 승인 전 · 미검증 |
-| 서비스 접속 주소 | 배포 후 발급 예정 |
+| MVP 구현 | 문서 검색 → AI 답변 → 인용·공식 출처 확인 |
+| 로컬 검증 | 백엔드 26개·브라우저 9개 통과, 웹·SAM 빌드 성공 |
+| AWS 검증 | 문서 8개 수집 완료, 대표 질문 6개 통과, 실제 웹·출처·모바일 확인 |
+| 서비스 접속 주소 | [CloudMate 웹 서비스](https://main.dq1ukiuxh8psz.amplifyapp.com/) |
+| 상태 확인 | [GET /health](https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/health) |
 | 리전 | 서울 `ap-northeast-2` |
 | 개발 기준일 | 2026년 11월 29일 |
 
-2026년 11월 25일 이전 과제의 AWS 리소스는 삭제했습니다. 이전 `/health` 주소는 종료됐으며 현재 서비스 주소로 사용할 수 없습니다. 과거 실행 증거는 [환경 구성 보고서](docs/environment_report.md)에 보존합니다.
+2026년 11월 29일 새 MVP를 배포했습니다. 11월 25일 정리한 이전 환경의 API 주소는 종료됐으며, 과거 기록은 [환경 구성 보고서](docs/environment_report.md)에 보존합니다.
+
+![실제 배포 서비스의 IAM 질문·답변·공식 출처](docs/images/mvp-answer-desktop.png)
+
+위 화면은 공개 Amplify 서비스에서 실제 AWS API로 질문한 결과입니다. [MVP 보고서](docs/mvp_report.md)에 대표 질문 결과와 모바일·근거 부족 화면을 정리했습니다.
 
 ## 제공 기능
 
@@ -41,7 +46,7 @@ flowchart LR
     L --> C[CloudWatch Logs]
 ```
 
-답변 모델 후보는 서울 리전의 단일 리전 호출을 지원하는 Claude Sonnet 5입니다. 실제 사용 동의·호출은 배포 과정에서 확인합니다. 모델 목록 조회 성공만으로 모델 호출 성공을 주장하지 않습니다.
+답변 모델은 Claude Sonnet 4.6의 글로벌 추론 프로파일입니다. 서울 리전의 API를 통해 호출하며 질문과 검색 근거는 서울 외 AWS 리전에서 처리될 수 있습니다. IAM은 지정 프로파일과 그 프로파일을 통해서만 사용하는 특정 모델로 제한합니다.
 
 ## 문서와 출처
 
@@ -82,7 +87,7 @@ AWS 환경을 배포한 후 로컬 화면에서 실제 API를 호출하려면 �
 # 터미널 1: 실제 Knowledge Base ID와 모델 ID를 설정한 뒤 실행
 export AWS_PROFILE=cloudmate
 export KNOWLEDGE_BASE_ID='<배포 출력의 KnowledgeBaseId>'
-export ANSWER_MODEL_ID=anthropic.claude-sonnet-5
+export ANSWER_MODEL_ID=global.anthropic.claude-sonnet-4-6
 python scripts/serve_local.py
 
 # 터미널 2: frontend 디렉터리
@@ -101,6 +106,8 @@ python scripts/verify_chat.py "$CLOUDMATE_API_BASE" --output docs/evidence/mvp_l
 ```
 
 `sync_corpus.py`와 `publish_web.py`는 `--apply` 없이 실행하면 AWS를 호출하지 않습니다. `verify_chat.py`는 실제 질문을 보내므로 별도 사용료가 발생할 수 있습니다. HTTP 응답·출처 계약을 자동 검사하고, 답변의 정확성과 원문 일치는 사람이 검토합니다.
+
+2026년 11월 29일 검증에서 IAM·S3·Lambda·HTTP API 질문 4개는 답변과 출처를, 날씨·계정 청구액 질문 2개는 근거 부족 안내를 반환했습니다. 최초 검증의 502 오류와 수정 후 결과는 [디버깅 이력서](docs/mvp_debugging.md)에 기록했습니다. 소수의 대표 질문 통과가 전체 질문의 정확도를 의미하지는 않습니다.
 
 ## 보안과 비용
 

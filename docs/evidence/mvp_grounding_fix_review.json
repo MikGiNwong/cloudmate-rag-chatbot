@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-11-29",
+  "review": {
+    "ready": true,
+    "name": "samcli-deploy1795959083",
+    "changes": [
+      {
+        "action": "Modify",
+        "logical_id": "ChatFunction",
+        "replacement": "False"
+      },
+      {
+        "action": "Modify",
+        "logical_id": "HealthHttpApi",
+        "replacement": "False"
+      }
+    ]
+  },
+  "execution": {
+    "executed": true,
+    "replacement_count": 0,
+    "modified_resources": [
+      "ChatFunction",
+      "HealthHttpApi"
+    ]
+  }
+}

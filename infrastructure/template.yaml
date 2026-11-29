@@ -10,15 +10,16 @@ Metadata:
       - Deploy resources in ap-northeast-2; no week numbers in resource names or tags
       - Preserve source documents, vector data and logs on deletion or replacement
       - Health role has only log permissions; no credentials in code or frontend
+      - Answer inference may be processed outside Seoul through the user-approved global profile
     ref:
       - infrastructure/README.md
       - docs/week1/design_summary.md
 Parameters:
   AnswerModelId:
     Type: String
-    Default: anthropic.claude-sonnet-5
+    Default: anthropic.claude-sonnet-4-6
     AllowedPattern: 'anthropic\.[a-z0-9.:-]+'
-    Description: Single-region Bedrock model ID; verify availability and terms before invoking
+    Description: Foundation model ID used through the approved global inference profile
   MinimumRelevanceScore:
     Type: Number
     Default: 0.4
@@ -349,8 +350,8 @@ Resources:
     Type: AWS::IAM::Role
     Metadata:
       com.aws.cloudformation.Context:
-        why: chat retrieves one KB and invokes one single-region model; it cannot read source S3 directly
-        must: [No embedding or vector writes, No broad Bedrock or S3 policies]
+        why: chat retrieves one KB and invokes one approved global model profile; it cannot read source S3 directly
+        must: [No embedding or vector writes, Foundation model invocation must use the specific inference profile]
     Properties:
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
@@ -370,9 +371,17 @@ Resources:
               - Effect: Allow
                 Action: bedrock:Retrieve
                 Resource: !GetAtt KnowledgeBase.KnowledgeBaseArn
-              - Effect: Allow
+              - Sid: InvokeApprovedProfile
+                Effect: Allow
                 Action: bedrock:InvokeModel
-                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${AnswerModelId}'
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.${AnswerModelId}'
+              - Sid: InvokeModelOnlyThroughProfile
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/${AnswerModelId}'
+                Condition:
+                  StringEquals:
+                    bedrock:InferenceProfileArn: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.${AnswerModelId}'
       Tags:
         - Key: Project
           Value: CloudMate
@@ -399,7 +408,7 @@ Resources:
       Environment:
         Variables:
           KNOWLEDGE_BASE_ID: !Ref KnowledgeBase
-          ANSWER_MODEL_ID: !Ref AnswerModelId
+          ANSWER_MODEL_ID: !Sub 'global.${AnswerModelId}'
           MIN_RELEVANCE_SCORE: !Ref MinimumRelevanceScore
       Events:
         Chat:

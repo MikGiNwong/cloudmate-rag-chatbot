@@ -41,7 +41,7 @@ class RagTests(unittest.TestCase):
         self.generator = Mock()
         self.retriever.retrieve.return_value = {"retrievalResults": [chunk()]}
         self.generator.converse.return_value = generation()
-        self.settings = Settings("ABCDEFGHIJ", "anthropic.claude-sonnet-5")
+        self.settings = Settings("ABCDEFGHIJ", "global.anthropic.claude-sonnet-4-6")
         self.service = RagService(self.retriever, self.generator, self.settings, load_manifest())
 
     def test_grounded_answer_uses_manifest_urls_and_explicit_token_budget(self):
@@ -80,7 +80,8 @@ class RagTests(unittest.TestCase):
 
     def test_unverifiable_outputs_raise_instead_of_fake_success(self):
         responses = [generation(ids=[99]), generation(answer="근거 없는 답변"),
-                     generation(answer="주소 https://example.com [1]"), generation(ids=[True])]
+                     generation(answer="주소 https://example.com [1]"), generation(ids=[True]),
+                     generation(answer="예시 arn:aws:s3:::example/documents/* [1]")]
         invalid_json = generation()
         invalid_json["output"]["message"]["content"] = [{"text": "not JSON"}]
         responses.append(invalid_json)
@@ -157,6 +158,8 @@ class ChatHandlerTests(unittest.TestCase):
                 with self.assertLogs(app.LOGGER, level="WARNING") as logs:
                     result = app.lambda_handler(event("private-question"), {"secret": "private-context"})
                 self.assertEqual(result["statusCode"], expected)
+                if isinstance(failure, GroundingError):
+                    self.assertIn("category=invalid_response", str(logs.output))
                 for value in ("private-token", "private-question", "private-context", "private-endpoint"):
                     self.assertNotIn(value, result["body"] + str(logs.output))
 

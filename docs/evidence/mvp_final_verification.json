@@ -1,0 +1,122 @@
+{
+  "checked_at_utc": "2026-11-29T13:48:13.009288+00:00",
+  "phase": "after_deployment_and_grounding_fix",
+  "stack_name": "cloudmate",
+  "stack_status": "UPDATE_COMPLETE",
+  "public_outputs": {
+    "ApiBaseUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com",
+    "WebsiteUrl": "https://main.dq1ukiuxh8psz.amplifyapp.com",
+    "HealthApiUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/health",
+    "ChatApiUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/chat"
+  },
+  "functions": [
+    {
+      "logical_id": "ChatFunction",
+      "state": "Active",
+      "last_update_status": "Successful",
+      "runtime": "python3.13",
+      "answer_model_id": "global.anthropic.claude-sonnet-4-6"
+    },
+    {
+      "logical_id": "HealthFunction",
+      "state": "Active",
+      "last_update_status": "Successful",
+      "runtime": "python3.13"
+    }
+  ],
+  "chat_logs": {
+    "checked_at_utc": "2026-11-29T13:48:37.840381+00:00",
+    "scope": "/aws/lambda/cloudmate-chat since 2026-11-29T12:00:00Z",
+    "events_examined": 58,
+    "truncated": false,
+    "application_outcome_lines": [
+      "chat status=answered sources=2",
+      "chat status=answered sources=2",
+      "chat status=invalid_grounding",
+      "chat status=invalid_grounding",
+      "chat status=insufficient_evidence sources=0",
+      "chat status=insufficient_evidence sources=0",
+      "chat status=answered sources=3",
+      "chat status=answered sources=2",
+      "chat status=answered sources=2",
+      "chat status=answered sources=3",
+      "chat status=insufficient_evidence sources=0",
+      "chat status=insufficient_evidence sources=0",
+      "chat status=answered sources=3",
+      "chat status=insufficient_evidence sources=0"
+    ],
+    "known_evaluation_question_found": false,
+    "credential_or_account_pattern_found": false,
+    "limitation": "Pattern check of this function log group and time range, not an account-wide privacy audit"
+  },
+  "local_validation": {
+    "backend_unit_tests": {
+      "passed": true,
+      "count": 26,
+      "real_aws_calls": false
+    },
+    "browser_tests": {
+      "passed": true,
+      "count": 9,
+      "api_responses": "explicit_mock_fixtures"
+    },
+    "sam_lint_passed": true,
+    "sam_build_passed": true,
+    "packaged_source": [
+      {
+        "file": "backend/chat/app.py",
+        "sha256": "fa2be7a2696f7cd72c5df7c956efda681e9ed7e03eb53b19a07e481986ca4214",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/rag.py",
+        "sha256": "e31d1ef6b4c1d21ab4cc136acd2aa10ea5c88515660ba81a22e613573603bbc3",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/provider.py",
+        "sha256": "3ad9177c944b2125c5f3d56f738d64ba16e2dec6949ee188773932bae364759e",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/corpus_manifest.json",
+        "sha256": "8bbbf8a0682d75dbaa0d8fbce248b0f7fa5f709ac827bf91eb412119b1618fff",
+        "packaged_source_matches": true
+      }
+    ],
+    "s3_guard_rules_passed": 5
+  },
+  "live_validation": {
+    "ingestion_status": "COMPLETE",
+    "documents_indexed": 8,
+    "documents_failed": 0,
+    "object_checksums_verified": 16,
+    "api_question_cases": {
+      "passed": 6,
+      "total": 6,
+      "answered": 4,
+      "insufficient_evidence": 2
+    },
+    "website_status": "SUCCEED",
+    "browser": {
+      "passed": true,
+      "actual_chat_requests": 2,
+      "api_interception": false,
+      "official_source_opened": true,
+      "mobile_horizontal_overflow": false,
+      "javascript_errors": [],
+      "console_errors": []
+    }
+  },
+  "manual_answer_review": {
+    "reviewed_normal_api_answers": 4,
+    "result": "Consistent with registered learning summaries; no claim of general factual accuracy"
+  },
+  "generation_attempt_budget": {
+    "approved_limit": 20,
+    "conservative_upper_bound": 18,
+    "within_approved_limit": true
+  },
+  "service_running": true,
+  "billing_total": "not_queried"
+}

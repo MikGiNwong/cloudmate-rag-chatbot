@@ -39,7 +39,8 @@ docs/**/private/
 docs/**/submission/
 docs/week1/media/
 
-# Only reviewed, redacted text evidence is eligible for publication.
+# Publish only reviewed evidence. Raw outputs and screenshots remain local;
+# reviewed public screenshots are exported separately to docs/images/.
 docs/week2/evidence/raw/
 docs/week2/evidence/screenshots/
 *.log

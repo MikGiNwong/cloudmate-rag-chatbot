@@ -1,0 +1,96 @@
+{
+  "status": "COMPLETE",
+  "documents": 8,
+  "objects": [
+    {
+      "file": "iam-basics.txt",
+      "sha256": "0d7f3fda338e008ca0427c607841cebd4d1532db7852289d7d94a76c32cce826",
+      "verified": true
+    },
+    {
+      "file": "iam-basics.txt.metadata.json",
+      "sha256": "09b119052ab7176e3da5289fffcb776b95138ddcaf6e91b82f9c6e3465bce80d",
+      "verified": true
+    },
+    {
+      "file": "iam-least-privilege.txt",
+      "sha256": "a45286479a1a08748ec296d424811e131e26625e799b6f4b217fdd4cd0b3644d",
+      "verified": true
+    },
+    {
+      "file": "iam-least-privilege.txt.metadata.json",
+      "sha256": "062d9c7a9d79f8e996d9024b19169af8c4a8105e099f92be5340a9dc41cdfb54",
+      "verified": true
+    },
+    {
+      "file": "s3-basics.txt",
+      "sha256": "648e0c9c8bc427fd1e179e86cd1df431b0760bbc59c1642644700362a4ba8866",
+      "verified": true
+    },
+    {
+      "file": "s3-basics.txt.metadata.json",
+      "sha256": "ef173cc454385dea6d46b91135ce72800b7dfce954525385706e245b18220f11",
+      "verified": true
+    },
+    {
+      "file": "s3-private-documents.txt",
+      "sha256": "036d572c4e1e1380bc2d7012f600e8eaa37871fcef1b638c0b4f052a2ae1ee0f",
+      "verified": true
+    },
+    {
+      "file": "s3-private-documents.txt.metadata.json",
+      "sha256": "04f827dc6c5b5a23648fb62d5fc8d609d85e21162306668ca9efbfe9df18bb9f",
+      "verified": true
+    },
+    {
+      "file": "lambda-basics.txt",
+      "sha256": "9db751d5785480e724901f859e2c5e8b4894ebcb8ebf99edf58f7ae9fb2156ea",
+      "verified": true
+    },
+    {
+      "file": "lambda-basics.txt.metadata.json",
+      "sha256": "460ee13695cd65b746e33997d2b6b5860eb7e2a6eeabf16335068e1831e34e4e",
+      "verified": true
+    },
+    {
+      "file": "lambda-execution-role.txt",
+      "sha256": "d43dbee2a548e5f33c203b6ded47fca2c5db04bf8ebee0e1e84da35055d4f4bf",
+      "verified": true
+    },
+    {
+      "file": "lambda-execution-role.txt.metadata.json",
+      "sha256": "1140df8f0d4b0cdb2d3c1a1cf144762f742a5af73763b19860f157e2d13b8e6c",
+      "verified": true
+    },
+    {
+      "file": "lambda-s3-read.txt",
+      "sha256": "aa0291c31302ab2e2e64c1c8a1335bb2a44e4e37ad9ce7d48c19c4dc5a15481c",
+      "verified": true
+    },
+    {
+      "file": "lambda-s3-read.txt.metadata.json",
+      "sha256": "e95d361a2f5f35d302835d4d169688eb9d8f29ee8a2eb1cba433b492cbb76d06",
+      "verified": true
+    },
+    {
+      "file": "api-gateway-lambda.txt",
+      "sha256": "1b3e088e2f92782d9b7c4fdabc5557a22ebb858aa409f6e62aa99f7c7766c654",
+      "verified": true
+    },
+    {
+      "file": "api-gateway-lambda.txt.metadata.json",
+      "sha256": "11cf29b01f6c070043b0a972f533c171ebc3a7a72b4cc9f3133c934b3797eca0",
+      "verified": true
+    }
+  ],
+  "statistics": {
+    "numberOfDocumentsScanned": 8,
+    "numberOfMetadataDocumentsScanned": 8,
+    "numberOfNewDocumentsIndexed": 8,
+    "numberOfModifiedDocumentsIndexed": 0,
+    "numberOfMetadataDocumentsModified": 0,
+    "numberOfDocumentsDeleted": 0,
+    "numberOfDocumentsFailed": 0,
+    "numberOfDocumentsSkipped": 0
+  }
+}

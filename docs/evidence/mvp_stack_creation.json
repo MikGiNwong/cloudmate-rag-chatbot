@@ -1,0 +1,131 @@
+{
+  "phase": "after_initial_stack_creation_before_web_publication",
+  "checked_on": "2026-11-29",
+  "status": "CREATE_COMPLETE",
+  "resources": [
+    {
+      "logical_id": "ChatFunction",
+      "type": "AWS::Lambda::Function",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "ChatFunctionChatPermission",
+      "type": "AWS::Lambda::Permission",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "ChatFunctionRole",
+      "type": "AWS::IAM::Role",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "ChatLogGroup",
+      "type": "AWS::Logs::LogGroup",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "DocumentsBucket",
+      "type": "AWS::S3::Bucket",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "DocumentsBucketPolicy",
+      "type": "AWS::S3::BucketPolicy",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthFunction",
+      "type": "AWS::Lambda::Function",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthFunctionHealthCheckPermission",
+      "type": "AWS::Lambda::Permission",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthFunctionRole",
+      "type": "AWS::IAM::Role",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthHttpApi",
+      "type": "AWS::ApiGatewayV2::Api",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthHttpApiApiGatewayDefaultStage",
+      "type": "AWS::ApiGatewayV2::Stage",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "HealthLogGroup",
+      "type": "AWS::Logs::LogGroup",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "KnowledgeBase",
+      "type": "AWS::Bedrock::KnowledgeBase",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "KnowledgeBaseRole",
+      "type": "AWS::IAM::Role",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "KnowledgeDataSource",
+      "type": "AWS::Bedrock::DataSource",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "VectorBucket",
+      "type": "AWS::S3Vectors::VectorBucket",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "VectorIndex",
+      "type": "AWS::S3Vectors::Index",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "WebApp",
+      "type": "AWS::Amplify::App",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    },
+    {
+      "logical_id": "WebBranch",
+      "type": "AWS::Amplify::Branch",
+      "status": "CREATE_COMPLETE",
+      "reason": ""
+    }
+  ],
+  "public_outputs": {
+    "ApiBaseUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com",
+    "WebAppId": "dq1ukiuxh8psz",
+    "WebsiteUrl": "https://main.dq1ukiuxh8psz.amplifyapp.com",
+    "KnowledgeBaseId": "B1PKGLWZJA",
+    "HealthApiUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/health",
+    "KnowledgeDataSourceId": "9FUAXW9EZT",
+    "ChatApiUrl": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/chat"
+  },
+  "website_published": false
+}

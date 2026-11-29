@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-11-29",
+  "model_id": "anthropic.claude-sonnet-5",
+  "agreement_status": "AVAILABLE",
+  "probe_attempted": true,
+  "probe_succeeded": false,
+  "error_code": "AccessDeniedException",
+  "actual_generation_attempts": 1,
+  "limitation": "Direct model invocation was denied despite control-plane availability. Not a successful RAG invocation."
+}

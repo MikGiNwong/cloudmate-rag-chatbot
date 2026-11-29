@@ -1,0 +1,69 @@
+{
+  "checked_at_utc": "2026-11-29T13:42:32.537Z",
+  "website_url": "https://main.dq1ukiuxh8psz.amplifyapp.com/",
+  "passed": true,
+  "main_http_status": 200,
+  "api_interception": false,
+  "chat_request_count": 2,
+  "cases": [
+    {
+      "id": "iam-role",
+      "question": "IAM 역할은 무엇이고 왜 필요한가요?",
+      "http_status": 200,
+      "api_url": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/chat",
+      "response": {
+        "status": "answered",
+        "answer": "IAM 역할은 신뢰 정책에 따라 사용자나 AWS 서비스 등이 맡아 사용할 수 있는 권한 집합입니다 [1]. 역할을 맡은 주체는 장기 액세스 키 대신 임시 자격증명으로 허용된 작업을 수행합니다 [1].\n\nIAM 역할이 필요한 이유는 다음과 같습니다.\n\n첫째, AWS 서비스 간 안전한 접근을 위해서입니다. Lambda 같은 서비스가 S3나 Bedrock 등 다른 AWS 서비스에 접근할 때 실행 역할을 사용합니다 [1][3].\n\n둘째, 장기 액세스 키 사용을 피하기 위해서입니다. 코드에 액세스 키를 직접 넣는 방식 대신 IAM 역할을 사용하는 것이 권장됩니다 [2].\n\n셋째, 최소 권한 원칙 적용을 위해서입니다. 역할별로 실제 수행할 작업에 필요한 권한만 부여할 수 있으며, 역할을 만들었다고 모든 리소스에 자동으로 접근할 수 있는 것은 아닙니다 [1][2].\n\n예를 들어 Lambda 실행 역할은 신뢰 정책으로 Lambda 서비스가 역할을 맡도록 허용하고, 권한 정책으로 실제 수행 가능한 작업을 지정하는 방식으로 구성됩니다 [3].",
+        "sources": [
+          {
+            "id": 1,
+            "doc_id": "iam-basics",
+            "title": "IAM의 역할과 정책",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            "source_type": "curated_aws_summary"
+          },
+          {
+            "id": 2,
+            "doc_id": "iam-least-privilege",
+            "title": "최소 권한과 서비스 접근",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+            "source_type": "curated_aws_summary"
+          },
+          {
+            "id": 3,
+            "doc_id": "lambda-execution-role",
+            "title": "Lambda 실행 역할과 로그 권한",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+            "source_type": "curated_aws_summary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-of-scope",
+      "question": "오늘 서울 날씨와 저녁 식당을 추천해 주세요.",
+      "http_status": 200,
+      "api_url": "https://i3ijanw77d.execute-api.ap-northeast-2.amazonaws.com/chat",
+      "response": {
+        "status": "insufficient_evidence",
+        "answer": "등록된 문서에서 질문에 답할 충분한 근거를 찾지 못했습니다. AWS 기초 개념이나 등록된 실습 내용으로 질문해 주세요.",
+        "sources": []
+      }
+    }
+  ],
+  "source_check": {
+    "requested_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "opened_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "title": "What is IAM? - AWS Identity and Access Management"
+  },
+  "javascript_errors": [],
+  "console_errors": [],
+  "mobile_horizontal_overflow": false,
+  "captures": [
+    "docs/evidence/screenshots/live/01-welcome-desktop.png",
+    "docs/evidence/screenshots/live/02-answer-desktop.png",
+    "docs/evidence/screenshots/live/03-answer-mobile.png",
+    "docs/evidence/screenshots/live/04-official-source.png",
+    "docs/evidence/screenshots/live/05-insufficient-desktop.png"
+  ]
+}

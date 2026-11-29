@@ -1,4 +1,5 @@
 {
+  "phase": "before_first_deployment",
   "checked_on": "2026-11-29",
   "region": "ap-northeast-2",
   "resource_checks": {

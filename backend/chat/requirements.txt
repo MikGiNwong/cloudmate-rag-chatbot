@@ -1,0 +1,2 @@
+# Bundle the SDK with the Lambda; do not depend on the runtime's SDK version.
+boto3==1.44.5

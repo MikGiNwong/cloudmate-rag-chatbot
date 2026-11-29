@@ -1,0 +1,94 @@
+{
+  "checked_on": "2026-11-29",
+  "timezone": "Asia/Seoul",
+  "backend_unit_tests": {
+    "passed": true,
+    "count": 26,
+    "real_aws_calls": false
+  },
+  "browser_tests": {
+    "passed": true,
+    "count": 9,
+    "api_responses": "explicit_mock_fixtures",
+    "real_aws_calls": false,
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "python_compile": {
+    "passed": true
+  },
+  "sam_lint": {
+    "passed": true
+  },
+  "sam_build": {
+    "passed": true,
+    "runtime": "python3.13",
+    "architecture": "arm64",
+    "handler_import": "passed",
+    "source_files": [
+      {
+        "file": "backend/chat/corpus_manifest.json",
+        "sha256": "8bbbf8a0682d75dbaa0d8fbce248b0f7fa5f709ac827bf91eb412119b1618fff",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/provider.py",
+        "sha256": "3ad9177c944b2125c5f3d56f738d64ba16e2dec6949ee188773932bae364759e",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/__init__.py",
+        "sha256": "3fb7169256d46ef900d2f5ccf2669c6c80bdd9580f411d921205657e4e5b16cd",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/rag.py",
+        "sha256": "374c0e59c42fe2ce2e94f2848b7caf0ce47d37cacb02d909a7bd369988addce8",
+        "packaged_source_matches": true
+      },
+      {
+        "file": "backend/chat/app.py",
+        "sha256": "75e18692f84c0eba4d9994e81b2d34bc6cba31c4f660d66f4db4bab762c73d16",
+        "packaged_source_matches": true
+      }
+    ]
+  },
+  "vite_production_build": {
+    "passed": true,
+    "live_api_configured": false
+  },
+  "s3_guard_rules": {
+    "passed": true,
+    "count": 5,
+    "violations": 0,
+    "scope": "Selected AWS S3 rules; not a full-stack security certification"
+  },
+  "official_source_links": {
+    "passed": true,
+    "count": 8
+  },
+  "privacy_scan": {
+    "passed": true
+  },
+  "source_template_resource_count": 16,
+  "actual_mvp_deployment": "not_executed_awaiting_approval",
+  "actual_model_invocations": 0,
+  "live_service_screenshots": "not_captured",
+  "tools": {
+    "node": "24.22.3",
+    "react": "19.3.1",
+    "vite": "8.4.0",
+    "playwright": "1.65.1",
+    "cfn_guard": "3.4.0",
+    "sam": "1.174.0",
+    "boto3": "1.44.5"
+  }
+}

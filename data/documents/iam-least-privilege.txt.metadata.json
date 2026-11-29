@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "iam-least-privilege",
+    "title": "최소 권한과 서비스 접근",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "source_type": "curated_aws_summary"
+  }
+}

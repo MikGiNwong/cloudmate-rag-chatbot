@@ -1,0 +1,56 @@
+{
+  "checked_on": "2026-11-29",
+  "region": "ap-northeast-2",
+  "resource_checks": {
+    "matching_active_stacks": [],
+    "matching_source_bucket_count": 0,
+    "matching_knowledge_bases": [],
+    "matching_web_apps": []
+  },
+  "calls_performed": [
+    {
+      "service": "cloudformation",
+      "operation": "ListStacks",
+      "status": "success"
+    },
+    {
+      "service": "s3",
+      "operation": "ListBuckets",
+      "status": "success"
+    },
+    {
+      "service": "bedrock-agent",
+      "operation": "ListKnowledgeBases",
+      "status": "success"
+    },
+    {
+      "service": "amplify",
+      "operation": "ListApps",
+      "status": "success"
+    }
+  ],
+  "model_candidate": {
+    "id": "anthropic.claude-sonnet-5",
+    "lifecycle": "ACTIVE",
+    "inference_type": "ON_DEMAND",
+    "authorization": "AUTHORIZED",
+    "region_availability": "AVAILABLE",
+    "entitlement": "AVAILABLE",
+    "agreement": "NOT_AVAILABLE",
+    "anthropic_use_case_form_present": true,
+    "actual_invocation_verified": false
+  },
+  "embedding": {
+    "id": "amazon.titan-embed-text-v2:0",
+    "lifecycle": "ACTIVE",
+    "dimensions": 1024
+  },
+  "lambda_account_concurrency_limit": 400,
+  "local_cli_profile": {
+    "name": "cloudmate",
+    "authentication_valid": false,
+    "renewal_required_before_cli_deploy": true
+  },
+  "resources_created": false,
+  "model_invocations": 0
+}

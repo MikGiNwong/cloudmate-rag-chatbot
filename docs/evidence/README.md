@@ -1,4 +1,17 @@
-# CloudMate 현재 환경 실행 증거
+# CloudMate 구현·실행 증거
+
+## RAG MVP 개발 기록
+
+2026년 11월 29일 MVP 구현을 시작했다. 새 배포와 실제 RAG 호출은 승인 전이다. `mvp_*` 파일은 이번 구현 결과이며 아래의 과거 AWS 실행 기록과 구분한다.
+
+- `mvp_local_verification.json`: 로컬 테스트·빌드 결과와 실제 호출 미수행 구분.
+- `mvp_guard.json`: 선택한 AWS S3 정책 규칙 5개 검사 결과.
+- `mvp_preflight.json`: 계정·모델 사전 조회의 안전한 요약. 실제 모델 호출 증거는 아니다.
+- `mvp_source_links.json`: 공식 출처의 최종 주소·문서 제목 확인.
+
+로컬 브라우저 캡처는 `screenshots/local-ui/`에 보관하며 Git에서 제외한다. `answer-fixture-*`는 모의 응답이므로 실제 RAG 실행 결과로 제출하지 않는다. 실제 배포 후 수집·API·웹 검증 파일과 운영 캡처를 별도로 추가한다.
+
+## 과거 환경 구성·정리 기록
 
 2026-11-25 과제 제출 후 CloudMate AWS 환경을 삭제했습니다. 이 폴더의 실행 검증은 제출 당시의 기록이며 현재 API는 종료됐습니다.
 

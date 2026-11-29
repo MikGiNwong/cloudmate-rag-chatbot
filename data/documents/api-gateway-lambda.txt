@@ -1,0 +1,10 @@
+HTTP API와 Lambda 프록시 통합
+문서 ID: api-gateway-lambda
+이 문서는 AWS 공식 문서를 참고하여 직접 작성한 학습용 요약이다.
+
+API Gateway HTTP API는 HTTP 메서드와 경로에 따라 요청을 라우팅하고 Lambda 통합을 호출할 수 있다. 예를 들어 GET /health는 상태 확인 함수에, POST /chat은 질문 처리 함수에 연결할 수 있다.
+Lambda 프록시 통합은 요청을 이벤트로 전달하고 함수의 반환값을 HTTP 응답으로 변환한다. 페이로드 형식 버전 2.0에는 rawPath와 requestContext.http 같은 필드가 포함된다. 응답에는 statusCode, headers, body 등을 명시할 수 있다.
+잘못된 경로, 메서드, JSON 본문은 구분해서 처리한다. 브라우저의 다른 출처에서 API에 접근한다면 CORS 설정도 확인한다. CORS는 브라우저의 교차 출처 요청 정책이며 사용자 인증이나 비용 상한을 제공하는 기능은 아니다.
+
+공식 참고 문서: Create AWS Lambda proxy integrations for HTTP APIs
+출처 URL: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html

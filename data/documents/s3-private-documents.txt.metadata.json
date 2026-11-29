@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "s3-private-documents",
+    "title": "문서 저장소의 퍼블릭 액세스 차단",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+    "source_type": "curated_aws_summary"
+  }
+}

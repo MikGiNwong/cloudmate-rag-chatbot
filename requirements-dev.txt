@@ -1,2 +1,3 @@
-# Install only into .venv; Lambda uses backend/health/requirements.txt.
+# Install only into .venv; each Lambda has a separate runtime requirements file.
 aws-sam-cli==1.174.0
+-r backend/chat/requirements.txt

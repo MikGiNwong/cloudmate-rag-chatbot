@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "lambda-basics",
+    "title": "Lambda의 요청 기반 실행",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "source_type": "curated_aws_summary"
+  }
+}

@@ -1,0 +1,10 @@
+문서 저장소의 퍼블릭 액세스 차단
+문서 ID: s3-private-documents
+이 문서는 AWS 공식 문서를 참고하여 직접 작성한 학습용 요약이다.
+
+RAG 문서를 공개 버킷에 올릴 필요는 없다. S3 Block Public Access는 퍼블릭 액세스를 허용하는 설정을 차단하도록 돕는다. 비공개 문서 버킷에는 네 가지 퍼블릭 액세스 차단 옵션을 켜고 필요한 서비스 역할에만 읽기 권한을 준다.
+웹에서 챗봇 답변을 보여 주는 것과 원본 S3 문서를 공개하는 것은 별도 설정이다. 원본 버킷의 퍼블릭 차단을 해제하여 챗봇의 권한 오류를 해결하려고 해서는 안 된다.
+Knowledge Bases가 비공개 문서를 읽게 하려면 문서용 서비스 역할에 지정 버킷의 목록 조회와 지정 접두사 객체의 읽기를 허용한다. 퍼블릭 차단을 유지하면서 IAM으로 서비스 접근을 제어할 수 있다.
+
+공식 참고 문서: Blocking public access to your Amazon S3 storage
+출처 URL: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html

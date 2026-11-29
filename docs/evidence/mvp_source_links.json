@@ -1,0 +1,70 @@
+{
+  "checked_on": "2026-11-29",
+  "passed": true,
+  "documents": [
+    {
+      "doc_id": "iam-basics",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+      "resolved_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+      "title": "What is IAM? - AWS Identity and Access Management",
+      "passed": true
+    },
+    {
+      "doc_id": "iam-least-privilege",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "resolved_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "title": "Security best practices in IAM - AWS Identity and Access Management",
+      "passed": true
+    },
+    {
+      "doc_id": "s3-basics",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "resolved_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "title": "What is Amazon S3? - Amazon Simple Storage Service",
+      "passed": true
+    },
+    {
+      "doc_id": "s3-private-documents",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "resolved_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+      "passed": true
+    },
+    {
+      "doc_id": "lambda-basics",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "resolved_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "title": "What is AWS Lambda? - AWS Lambda",
+      "passed": true
+    },
+    {
+      "doc_id": "lambda-execution-role",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+      "resolved_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+      "title": "Defining Lambda Event Function permissions with an execution role - AWS Lambda",
+      "passed": true
+    },
+    {
+      "doc_id": "lambda-s3-read",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html",
+      "resolved_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html",
+      "title": "Managing permissions in AWS Lambda - AWS Lambda",
+      "passed": true
+    },
+    {
+      "doc_id": "api-gateway-lambda",
+      "status": 200,
+      "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html",
+      "resolved_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html",
+      "title": "Create AWS Lambda proxy integrations for HTTP APIs in API Gateway - Amazon API Gateway",
+      "passed": true
+    }
+  ]
+}

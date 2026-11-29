@@ -1,64 +1,66 @@
-# CloudMate 개발 재개 및 AWS 재배포
+# CloudMate RAG MVP 배포·개발 재개
 
-2026년 11월 25일 과제 제출 후 CloudMate의 AWS 리소스를 삭제했습니다. 로컬 개발 환경, GitHub 소스, SAM 설정, FAQ와 실행 증거는 보존했습니다. 아래 명령은 다음 개발을 재개할 때 실행합니다. 재배포하면 AWS 사용료가 다시 발생할 수 있습니다.
+2026년 11월 25일 이전 실습의 AWS 환경을 삭제했다. 현재 템플릿은 RAG와 웹 호스팅을 포함하므로 기존 상태 API보다 배포 범위와 비용이 늘어난다. 실제 배포·수집·생성·호스팅은 변경 및 비용 승인 후 실행한다.
 
-## 1. 로컬 환경 준비
+## 1. 로컬 검증
 
-기존 프로젝트 폴더에서 실행합니다. `.venv`와 `.tools`는 로컬에 유지되어 있습니다.
+프로젝트 루트에서 실행한다. 새 컴퓨터에서는 Python 3.13, Node.js 24 LTS, AWS CLI·SAM CLI를 먼저 준비한다. `.venv`·`.tools`는 Git에 포함되지 않는다.
 
 ```sh
 source .venv/bin/activate
-export PATH="$PWD/.tools/bin:$PATH"
+export PATH="$PWD/.tools/node/bin:$PWD/.tools/bin:$PATH"
 export SAM_CLI_TELEMETRY=0
-python --version
-sam --version
-aws --version
-```
-
-새 컴퓨터에서 저장소를 복제했다면 Python 3.13, AWS CLI v2를 준비하고 가상환경을 만든 뒤 `python -m pip install -r requirements-dev.txt`로 SAM CLI를 설치합니다. Git에 제외된 `.venv`와 `.tools`는 저장소 복제만으로 생기지 않습니다.
-
-## 2. AWS 인증 및 로컬 검증
-
-프로파일의 단기 인증이 만료됐으면 브라우저 로그인을 다시 진행합니다. 기존 자격증명이 유효하면 로그인 단계를 생략할 수 있습니다.
-
-```sh
-aws login --profile cloudmate --region ap-northeast-2
-export AWS_PROFILE=cloudmate
+python scripts/prepare_corpus.py
 python -m unittest discover -s backend/tests -v
 sam validate --lint --template-file infrastructure/template.yaml --region ap-northeast-2
-sam build
+sam build --template-file infrastructure/template.yaml
 ```
 
-AWS 키를 만들거나 소스에 입력할 필요가 없습니다. 로그인은 동일 프로젝트를 배포할 AWS 계정으로 완료합니다.
+웹은 frontend에서 `npm ci`, `npm run build`, `npm test`로 확인한다. 배포용 API 주소는 웹 게시 스크립트가 지정한다.
 
-## 3. 새 AWS 환경 생성
+## 2. 인증·모델 확인
+
+로컬 CLI와 AWS MCP의 인증은 별개다. 로컬 cloudmate 프로파일이 만료됐으면 승인된 CLI 로그인 흐름으로 단기 인증을 갱신한다. 액세스 키나 비밀번호를 코드·환경 파일·채팅에 넣지 않는다.
+
+```sh
+export AWS_PROFILE=cloudmate
+```
+
+답변 모델 후보 `anthropic.claude-sonnet-5`, 임베딩 `amazon.titan-embed-text-v2:0`을 서울에서 확인한다. Anthropic 사용 양식의 존재는 확인했으나 답변 모델의 사용 동의·실제 호출은 미검증이다. 필요한 모델 약관·사용 설정과 최초 소수 호출도 승인 범위에서 수행한다.
+
+## 3. 배포
+
+[배포 검토서](deployment_review.md)와 SAM 변경 내용을 확인한 뒤 실행한다. 기존 리소스의 예기치 않은 변경이 없는지 변경 세트를 검토하고 서버 측 사전 검증과 스택 완료 상태를 확인한다.
 
 ```sh
 sam deploy
 ```
 
-`samconfig.toml`에 저장된 `cloudmate` 스택과 서울 리전 설정을 사용합니다. 삭제된 스택을 새로 생성하며 문서 버킷, 함수, HTTP API, 최소 권한 역할, 로그 그룹과 SAM 패키지 버킷을 준비합니다. 변경 세트를 검토한 뒤 실행합니다. 예전 리소스를 가져오는 작업은 필요하지 않습니다.
+ApiBaseUrl·ChatApiUrl·HealthApiUrl·KnowledgeBaseId·KnowledgeDataSourceId·WebAppId·WebsiteUrl 출력을 사용한다. 이전 주소는 재사용하지 않는다. 전체 출력에는 계정 ID가 포함된 버킷 이름이 있으므로 그대로 공개하지 않는다.
 
-## 4. 새 API 주소 확인
+## 4. 문서 수집·웹 게시
 
-이전 API 주소는 종료됐습니다. 새 배포의 출력값을 조회하며, 과거 주소를 다시 사용하지 않습니다.
-
-```sh
-CLOUDMATE_HEALTH_URL="$(aws cloudformation describe-stacks --stack-name cloudmate --region ap-northeast-2 --query 'Stacks[0].Outputs[?OutputKey==`HealthApiUrl`].OutputValue | [0]' --output text)"
-curl -i "$CLOUDMATE_HEALTH_URL"
-python scripts/verify_api.py "$CLOUDMATE_HEALTH_URL"
-```
-
-macOS Python에서 CA 인증서 오류가 나면 `export SSL_CERT_FILE="$(python -m certifi)"`를 지정한 후 검증합니다. 정상 결과는 HTTP 200과 status, service, message의 세 필드입니다.
-
-## 5. FAQ 다시 업로드
-
-S3에 보관했던 FAQ는 로컬 및 GitHub의 `data/aws-faq.txt`에서 복원할 수 있습니다.
+개인정보를 제외한 학습 요약 8개와 메타데이터 8개만 지정 접두사에 업로드한다. SHA-256과 수집 COMPLETE·처리 통계를 확인한 뒤 검색한다.
 
 ```sh
-CLOUDMATE_BUCKET="$(aws cloudformation describe-stacks --stack-name cloudmate --region ap-northeast-2 --query 'Stacks[0].Outputs[?OutputKey==`DocumentsBucketName`].OutputValue | [0]' --output text)"
-aws s3 cp data/aws-faq.txt "s3://$CLOUDMATE_BUCKET/documents/aws-faq.txt" --content-type 'text/plain; charset=utf-8' --region ap-northeast-2
-aws s3api head-object --bucket "$CLOUDMATE_BUCKET" --key documents/aws-faq.txt --region ap-northeast-2
+python scripts/sync_corpus.py --apply --output docs/evidence/mvp_ingestion.json
+python scripts/publish_web.py --apply --output docs/evidence/mvp_web_deployment.json
 ```
 
-새 API를 호출하면 새 CloudWatch 로그 스트림이 만들어집니다. 과거 제출용 실행 증거와 삭제 직전 로그 백업은 `docs/evidence/`에 남아 있으며, 새 검증 결과와 구분합니다. 새 API URL은 README와 후속 보고서에 갱신합니다.
+두 스크립트는 `--apply`가 없으면 AWS를 호출하지 않는다. 웹 스크립트는 실제 API 주소로 빌드하고 Amplify에 게시한다. 서명된 업로드 URL은 출력·저장하지 않는다.
+
+## 5. 실제 실행 확인
+
+CLOUDMATE_API_BASE에 새 ApiBaseUrl을 지정한다. macOS Python의 인증서 오류에는 신뢰할 수 있는 CA 번들을 사용하며 TLS 검증은 끄지 않는다.
+
+```sh
+export SSL_CERT_FILE="$(python -m certifi)"
+python scripts/verify_api.py "$CLOUDMATE_API_BASE" --output docs/evidence/mvp_health_http.json
+python scripts/verify_chat.py "$CLOUDMATE_API_BASE" --output docs/evidence/mvp_live_api.json
+```
+
+대표 질문 6개를 수동으로도 확인한다. 웹에서 질문·답변·출처·근거 부족 안내를 촬영하고 CORS·네트워크·스크립트 오류를 확인한다. 로컬 모의 캡처와 실제 운영 캡처를 구분한다. 결과와 새 주소를 보고서·README에 반영한 뒤 검토한 자료만 GitHub에 올린다.
+
+S3·벡터 저장/요청, 임베딩·생성 토큰, API·Lambda·로그, Amplify 저장·전송, SAM 패키지·암호화 요청에 사용료가 발생할 수 있다. 무료를 보장하지 않는다. 공개 API의 외부 요청도 과금될 수 있으며 스로틀링은 지출 상한이 아니다.
+
+원본·벡터·KB 설정·로그는 Retain 정책으로 스택 삭제 후에도 남을 수 있다. 서비스 종료와 완전 정리는 별도 승인 후 수행한다.

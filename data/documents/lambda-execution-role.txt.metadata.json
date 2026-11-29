@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "lambda-execution-role",
+    "title": "Lambda 실행 역할과 로그 권한",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+    "source_type": "curated_aws_summary"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "iam-basics",
+    "title": "IAM의 역할과 정책",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "source_type": "curated_aws_summary"
+  }
+}

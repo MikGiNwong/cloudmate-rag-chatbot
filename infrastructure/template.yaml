@@ -1,14 +1,42 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: CloudMate private source documents and public read-only health API
+Description: CloudMate RAG learning assistant with private documents, S3 Vectors, Bedrock and a React web app
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: React on Amplify calls HTTP API; isolated chat Lambda retrieves curated documents and invokes one Bedrock model
+    must:
+      - Deploy resources in ap-northeast-2; no week numbers in resource names or tags
+      - Preserve source documents, vector data and logs on deletion or replacement
+      - Health role has only log permissions; no credentials in code or frontend
+    ref:
+      - infrastructure/README.md
+      - docs/week1/design_summary.md
+Parameters:
+  AnswerModelId:
+    Type: String
+    Default: anthropic.claude-sonnet-5
+    AllowedPattern: 'anthropic\.[a-z0-9.:-]+'
+    Description: Single-region Bedrock model ID; verify availability and terms before invoking
+  MinimumRelevanceScore:
+    Type: Number
+    Default: 0.4
+    MinValue: 0
+    MaxValue: 1
+    Description: Initial retrieval score threshold; tune with representative questions
 
 Resources:
   DocumentsBucket:
     Type: AWS::S3::Bucket
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: private source corpus; versioning preserves edits and Retain preserves original documents
+        must: [Keep all public access blocks enabled, Keep encryption and ownership controls]
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
     Properties:
-      BucketName: !Sub 'cloudmate-docs-${AWS::AccountId}-${AWS::Region}'
+      BucketName: !Sub '${AWS::StackName}-docs-${AWS::AccountId}-${AWS::Region}'
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         IgnorePublicAcls: true
@@ -31,10 +59,14 @@ Resources:
 
   HealthLogGroup:
     Type: AWS::Logs::LogGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: retain health execution evidence separately from chat logs
+        must: [Keep seven-day retention]
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
     Properties:
-      LogGroupName: /aws/lambda/cloudmate-health-check
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-health-check'
       RetentionInDays: 7
       Tags:
         - Key: Project
@@ -44,6 +76,10 @@ Resources:
 
   HealthFunctionRole:
     Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: isolate status checks from the chargeable RAG pipeline
+        must: [Allow only CreateLogStream and PutLogEvents on the health log group]
     Properties:
       Description: CloudMate health function can write only to its existing log group
       AssumeRolePolicyDocument:
@@ -72,21 +108,41 @@ Resources:
 
   HealthHttpApi:
     Type: AWS::Serverless::HttpApi
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: one HTTPS API exposes health and independently throttled chat routes
+        must: [CORS is not authentication or a spending cap, Use explicit browser origins]
     Properties:
       Name: !Sub '${AWS::StackName}-http-api'
-      Description: Public read-only GET /health endpoint
+      Description: CloudMate health and document-grounded chat API
       StageName: '$default'
       DefaultRouteSettings:
         ThrottlingBurstLimit: 5
         ThrottlingRateLimit: 2
+      RouteSettings:
+        'POST /chat':
+          ThrottlingBurstLimit: 2
+          ThrottlingRateLimit: 0.1
+      CorsConfiguration:
+        AllowOrigins:
+          - !Sub 'https://main.${WebApp.DefaultDomain}'
+          - http://localhost:5173
+          - http://127.0.0.1:5173
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+        MaxAge: 600
       Tags:
         Project: CloudMate
         ManagedBy: AWS-SAM
 
   HealthFunction:
     Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: preserve the existing three-field GET health response without calling paid AI services
+        must: [No S3 or Bedrock permissions]
     Properties:
-      FunctionName: cloudmate-health-check
+      FunctionName: !Sub '${AWS::StackName}-health-check'
       Description: CloudMate health check without S3 or Bedrock access
       Runtime: python3.13
       Architectures:
@@ -108,6 +164,296 @@ Resources:
         Project: CloudMate
         ManagedBy: AWS-SAM
 
+  DocumentsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: reject unencrypted transport for the source corpus
+        must: [Keep the explicit deny on non-HTTPS requests]
+    Properties:
+      Bucket: !Ref DocumentsBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource:
+              - !GetAtt DocumentsBucket.Arn
+              - !Sub '${DocumentsBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: false
+
+  VectorBucket:
+    Type: AWS::S3Vectors::VectorBucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: serverless vector storage follows the original term-project design without an OpenSearch cluster
+        must: [Keep vector data on deletion, This is distinct from the source S3 bucket]
+    Properties:
+      VectorBucketName: !Sub '${AWS::StackName}-vectors-${AWS::AccountId}-${AWS::Region}'
+      EncryptionConfiguration:
+        SseType: AES256
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  VectorIndex:
+    Type: AWS::S3Vectors::Index
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: cosine search for 1024-dimensional Titan embeddings; text metadata must not be filterable
+        must: [Dimension must match the embedding model, Replacements require a deliberate re-ingestion plan]
+    Properties:
+      VectorBucketArn: !GetAtt VectorBucket.VectorBucketArn
+      IndexName: !Sub '${AWS::StackName}-knowledge'
+      DataType: float32
+      Dimension: 1024
+      DistanceMetric: cosine
+      MetadataConfiguration:
+        NonFilterableMetadataKeys: [AMAZON_BEDROCK_TEXT]
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  KnowledgeBaseRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: separate document ingestion and embedding permissions from the chat Lambda role
+        must: [Restrict source prefix and vector index, Restrict trusted account and service source ARN]
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: bedrock.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:knowledge-base/*'
+      Policies:
+        - PolicyName: IngestLearningDocuments
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt DocumentsBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: ['documents/knowledge/*']
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${DocumentsBucket.Arn}/documents/knowledge/*'
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0'
+              - Effect: Allow
+                Action:
+                  - s3vectors:GetIndex
+                  - s3vectors:PutVectors
+                  - s3vectors:GetVectors
+                  - s3vectors:DeleteVectors
+                  - s3vectors:QueryVectors
+                Resource: !GetAtt VectorIndex.IndexArn
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  KnowledgeBase:
+    Type: AWS::Bedrock::KnowledgeBase
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: customer-managed KB preserves the user-selected S3 Vectors and Titan architecture in Seoul
+        must: [Ingest only reviewed public learning documents, Do not query until ingestion completes]
+    Properties:
+      Name: !Sub '${AWS::StackName}-knowledge'
+      Description: Reviewed Korean AWS learning summaries with canonical source metadata
+      RoleArn: !GetAtt KnowledgeBaseRole.Arn
+      KnowledgeBaseConfiguration:
+        Type: VECTOR
+        VectorKnowledgeBaseConfiguration:
+          EmbeddingModelArn: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0'
+          EmbeddingModelConfiguration:
+            BedrockEmbeddingModelConfiguration:
+              Dimensions: 1024
+              EmbeddingDataType: FLOAT32
+      StorageConfiguration:
+        Type: S3_VECTORS
+        S3VectorsConfiguration:
+          IndexArn: !GetAtt VectorIndex.IndexArn
+      Tags:
+        Project: CloudMate
+        ManagedBy: AWS-SAM
+
+  KnowledgeDataSource:
+    Type: AWS::Bedrock::DataSource
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: synchronize only prepared corpus files and their source metadata; keep legacy evidence outside this prefix
+        must: [Keep data on data-source deletion, Changing chunking requires a new data source]
+    Properties:
+      Name: !Sub '${AWS::StackName}-documents'
+      KnowledgeBaseId: !Ref KnowledgeBase
+      DataDeletionPolicy: RETAIN
+      DataSourceConfiguration:
+        Type: S3
+        S3Configuration:
+          BucketArn: !GetAtt DocumentsBucket.Arn
+          InclusionPrefixes: [documents/knowledge/]
+      VectorIngestionConfiguration:
+        ChunkingConfiguration:
+          ChunkingStrategy: FIXED_SIZE
+          FixedSizeChunkingConfiguration:
+            MaxTokens: 512
+            OverlapPercentage: 15
+
+  ChatLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: log operational outcomes without question text, retrieved chunks, tokens or exception details
+        must: [Keep seven-day retention, Preserve evidence until separately approved cleanup]
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-chat'
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  ChatFunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: chat retrieves one KB and invokes one single-region model; it cannot read source S3 directly
+        must: [No embedding or vector writes, No broad Bedrock or S3 policies]
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AnswerFromLearningDocuments
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ChatLogGroup.Arn
+              - Effect: Allow
+                Action: bedrock:Retrieve
+                Resource: !GetAtt KnowledgeBase.KnowledgeBaseArn
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${AnswerModelId}'
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: synchronous single-question RAG with explicit citations and bounded generation
+        must: [Keep function timeout below HTTP API integration limit, Throttling is not a spending cap]
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-chat'
+      Description: Retrieve reviewed documents and generate a cited Korean answer
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: app.lambda_handler
+      CodeUri: ../backend/chat/
+      MemorySize: 256
+      Timeout: 28
+      ReservedConcurrentExecutions: 2
+      Role: !GetAtt ChatFunctionRole.Arn
+      Environment:
+        Variables:
+          KNOWLEDGE_BASE_ID: !Ref KnowledgeBase
+          ANSWER_MODEL_ID: !Ref AnswerModelId
+          MIN_RELEVANCE_SCORE: !Ref MinimumRelevanceScore
+      Events:
+        Chat:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HealthHttpApi
+            Path: /chat
+            Method: POST
+            PayloadFormatVersion: '2.0'
+            TimeoutInMillis: 29000
+      Tags:
+        Project: CloudMate
+        ManagedBy: AWS-SAM
+
+  WebApp:
+    Type: AWS::Amplify::App
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: host the locally built static React bundle with manual deployment; no GitHub access token needed
+        must: [Do not embed credentials in frontend files, Use WEB static hosting]
+    Properties:
+      Name: !Sub '${AWS::StackName}-web'
+      Description: CloudMate AWS learning assistant
+      Platform: WEB
+      CustomHeaders: |
+        customHeaders:
+          - pattern: '**'
+            headers:
+              - key: X-Content-Type-Options
+                value: nosniff
+              - key: Referrer-Policy
+                value: strict-origin-when-cross-origin
+      CustomRules:
+        - Source: '/<*>'
+          Target: /index.html
+          Status: '404-200'
+      Tags:
+        - Key: Project
+          Value: CloudMate
+        - Key: ManagedBy
+          Value: AWS-SAM
+
+  WebBranch:
+    Type: AWS::Amplify::Branch
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: stable main hosting branch for reviewed manual static deployments
+        must: [Disable automatic builds until a repository connection is deliberately configured]
+    Properties:
+      AppId: !GetAtt WebApp.AppId
+      BranchName: main
+      Stage: PRODUCTION
+      EnableAutoBuild: false
+
 Outputs:
   HealthApiUrl:
     Description: Public HTTPS endpoint for GET /health
@@ -116,11 +462,32 @@ Outputs:
     Description: Private source document bucket; redact the account portion before publishing
     Value: !Ref DocumentsBucket
   DocumentsPrefix:
-    Description: Prefix reserved for future Knowledge Bases source documents
-    Value: documents/
+    Description: Knowledge Base source prefix
+    Value: documents/knowledge/
   HealthFunctionName:
     Description: Health Lambda function name
     Value: !Ref HealthFunction
   HealthLogGroupName:
     Description: Log group with seven-day retention
     Value: !Ref HealthLogGroup
+  ChatApiUrl:
+    Description: POST chat endpoint; public requests can incur model charges
+    Value: !Sub 'https://${HealthHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/chat'
+  ApiBaseUrl:
+    Description: Public API base for the web build
+    Value: !Sub 'https://${HealthHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  KnowledgeBaseId:
+    Description: Knowledge Base identifier used for synchronization and retrieval
+    Value: !Ref KnowledgeBase
+  KnowledgeDataSourceId:
+    Description: Data source identifier used for ingestion
+    Value: !GetAtt KnowledgeDataSource.DataSourceId
+  VectorBucketName:
+    Description: Vector storage bucket; redact account portion before publishing
+    Value: !Sub '${AWS::StackName}-vectors-${AWS::AccountId}-${AWS::Region}'
+  WebAppId:
+    Description: Amplify app used for manual deployment
+    Value: !GetAtt WebApp.AppId
+  WebsiteUrl:
+    Description: Web URL; available after uploading the React build
+    Value: !Sub 'https://main.${WebApp.DefaultDomain}'

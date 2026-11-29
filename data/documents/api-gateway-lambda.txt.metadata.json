@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "api-gateway-lambda",
+    "title": "HTTP API와 Lambda 프록시 통합",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html",
+    "source_type": "curated_aws_summary"
+  }
+}

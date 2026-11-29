@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "lambda-s3-read",
+    "title": "Lambda에서 비공개 S3 문서 읽기",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html",
+    "source_type": "curated_aws_summary"
+  }
+}

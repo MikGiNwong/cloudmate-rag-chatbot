@@ -1,0 +1,10 @@
+[
+  {"doc_id":"iam-basics","title":"IAM의 역할과 정책","source_url":"https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html","source_type":"curated_aws_summary"},
+  {"doc_id":"iam-least-privilege","title":"최소 권한과 서비스 접근","source_url":"https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html","source_type":"curated_aws_summary"},
+  {"doc_id":"s3-basics","title":"S3 버킷·객체·접두사","source_url":"https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html","source_type":"curated_aws_summary"},
+  {"doc_id":"s3-private-documents","title":"문서 저장소의 퍼블릭 액세스 차단","source_url":"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html","source_type":"curated_aws_summary"},
+  {"doc_id":"lambda-basics","title":"Lambda의 요청 기반 실행","source_url":"https://docs.aws.amazon.com/lambda/latest/dg/welcome.html","source_type":"curated_aws_summary"},
+  {"doc_id":"lambda-execution-role","title":"Lambda 실행 역할과 로그 권한","source_url":"https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html","source_type":"curated_aws_summary"},
+  {"doc_id":"lambda-s3-read","title":"Lambda에서 비공개 S3 문서 읽기","source_url":"https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html","source_type":"curated_aws_summary"},
+  {"doc_id":"api-gateway-lambda","title":"HTTP API와 Lambda 프록시 통합","source_url":"https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html","source_type":"curated_aws_summary"}
+]

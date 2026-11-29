@@ -44,6 +44,8 @@ docs/week2/evidence/raw/
 docs/week2/evidence/screenshots/
 *.log
 samconfig.local.toml
+frontend/test-results/
+frontend/playwright-report/
 
 # Current project evidence keeps raw identifiers and screenshots local.
 docs/evidence/raw/

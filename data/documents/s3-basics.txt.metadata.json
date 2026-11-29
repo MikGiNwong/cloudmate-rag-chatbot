@@ -1,0 +1,8 @@
+{
+  "metadataAttributes": {
+    "doc_id": "s3-basics",
+    "title": "S3 버킷·객체·접두사",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "source_type": "curated_aws_summary"
+  }
+}

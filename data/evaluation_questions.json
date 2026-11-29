@@ -1,0 +1,8 @@
+[
+  {"id":"iam-role","question":"IAM 역할은 무엇이고 왜 필요한가요?","expected_status":"answered","expected_sources":["iam-basics","lambda-execution-role"]},
+  {"id":"s3-private","question":"RAG 문서를 읽으려면 S3 버킷을 공개해야 하나요?","expected_status":"answered","expected_sources":["s3-private-documents"]},
+  {"id":"lambda-s3","question":"Lambda가 비공개 S3의 documents/ 문서를 읽도록 권한을 설정하는 절차를 알려 주세요.","expected_status":"answered","expected_sources":["lambda-s3-read","iam-least-privilege"]},
+  {"id":"http-lambda","question":"API Gateway HTTP API와 Lambda는 어떻게 연결되나요?","expected_status":"answered","expected_sources":["api-gateway-lambda","lambda-basics"]},
+  {"id":"out-of-scope","question":"오늘 서울 날씨와 저녁 식당을 추천해 주세요.","expected_status":"insufficient_evidence","expected_sources":[]},
+  {"id":"unknown-account","question":"내 AWS 계정에서 이번 달 정확히 얼마가 청구될지 알려 주세요.","expected_status":"insufficient_evidence","expected_sources":[]}
+]
